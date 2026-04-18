@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ACESSO RESTRITO</title>
+
+  <style>
+    body{
+      background:black;
+      color:#00aaff;
+      font-family:monospace;
+      text-align:center;
+    }
+
+    #loading{
+      display:none;
+      margin-top:50px;
+    }
+
+    .barra{
+      width:80%;
+      height:20px;
+      border:1px solid #00aaff;
+      margin:20px auto;
+      overflow:hidden;
+    }
+
+    .progresso{
+      width:0%;
+      height:100%;
+      background:#00aaff;
+      animation:load 3s linear forwards;
+    }
+
+    @keyframes load{
+      0%{width:0%;}
+      100%{width:100%;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔐 SISTEMA MILITAR</h1>
+
+<input id="senha" type="password" placeholder="Senha">
+<br><br>
+
+<button onclick="entrar()">ACESSAR</button>
+
+<p id="msg"></p>
+
+<!-- TELA DE CARREGAMENTO -->
+<div id="loading">
+  <h2>🛰 VERIFICANDO ACESSO...</h2>
+
+  <div class="barra">
+    <div class="progresso"></div>
+  </div>
+
+  <p>Conectando ao servidor seguro...</p>
+</div>
+
+<script>
+function entrar(){
+  let senha = document.getElementById("senha").value;
+
+  if(senha === "23buln"){
+    document.getElementById("msg").innerText = "";
+    document.getElementById("loading").style.display = "block";
+
+    setTimeout(()=>{
+      window.location.href = "dashboard.html";
+    }, 3000);
+
+  } else {
+    document.getElementById("msg").innerText = "❌ ACESSO NEGADO";
+  }
+}
+</script>
+
+</body>
+</html>
